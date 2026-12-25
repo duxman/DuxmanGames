@@ -1,0 +1,11 @@
+plugins { id 'application' }
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+application { mainClass = 'com.duxman.multijuego.escritorio.Escritorio' }
+run { workingDir = rootProject.file('assets') }
+
+dependencies {
+    implementation project(':menu')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}

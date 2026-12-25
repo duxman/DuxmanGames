@@ -1,0 +1,48 @@
+menu.png
+size: 1024,2048
+format: RGBA8888
+filter: MipMapLinearLinear,Linear
+repeat: none
+portada_diamantes
+  rotate: false
+  xy: 2, 2
+  size: 960, 480
+  orig: 960, 480
+  offset: 0, 0
+  index: -1
+portada_torres
+  rotate: false
+  xy: 2, 486
+  size: 960, 480
+  orig: 960, 480
+  offset: 0, 0
+  index: -1
+portada_celulas
+  rotate: false
+  xy: 2, 970
+  size: 960, 480
+  orig: 960, 480
+  offset: 0, 0
+  index: -1
+portada_bingo
+  rotate: false
+  xy: 2, 1454
+  size: 960, 480
+  orig: 960, 480
+  offset: 0, 0
+  index: -1
+panel
+  rotate: false
+  xy: 2, 1938
+  size: 100, 100
+  split: 40, 40, 40, 40
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+blanco
+  rotate: false
+  xy: 112, 1944
+  size: 4, 4
+  orig: 4, 4
+  offset: 0, 0
+  index: -1

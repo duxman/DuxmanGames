@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'multijuego'
+include 'base', 'diamantes', 'torres', 'celulas', 'menu', 'desktop'
+
+// Los módulos de Android (la app y el bingo) solo se cargan si hay un SDK (Android Studio crea local.properties).
+if (System.getenv('ANDROID_HOME') || file('local.properties').exists()) {
+    include 'android', 'bingo:core', 'bingo:comun', 'bingo:bombo', 'bingo:cartones'
+}

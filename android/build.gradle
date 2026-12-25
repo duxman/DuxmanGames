@@ -1,0 +1,69 @@
+plugins { id 'com.android.application' }
+
+configurations { natives }
+
+android {
+    namespace 'com.duxman.multijuego'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.duxman.multijuego'
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName '0.2'
+        // x86_64 solo hace falta en emuladores: gradle -Pemulador
+        ndk { abiFilters.addAll(['arm64-v8a', 'armeabi-v7a'] + (project.hasProperty('emulador') ? ['x86_64'] : [])) }
+    }
+    // La firma es siempre la misma: si cambia, Android no deja actualizar el juego instalado.
+    def almacen = rootProject.file('firma/multijuego.p12')
+    if (almacen.exists()) {
+        signingConfigs {
+            propia {
+                storeFile almacen
+                storePassword rootProject.file('firma/clave.txt').text.trim()
+                keyAlias 'multijuego'
+                keyPassword rootProject.file('firma/clave.txt').text.trim()
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.propia
+    }
+    buildTypes.release {
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'reglas.pro'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main {
+        assets.srcDirs = [rootProject.file('assets')]
+        jniLibs.srcDirs = [layout.buildDirectory.dir('natives').get().asFile]
+    }
+}
+
+dependencies {
+    implementation project(':menu')
+    implementation project(':bingo:bombo')
+    implementation project(':bingo:cartones')
+    implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+    ['arm64-v8a', 'armeabi-v7a', 'x86_64'].each {
+        natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-$it"
+    }
+}
+
+tasks.register('copiarNativas') {
+    def destino = layout.buildDirectory.dir('natives')
+    outputs.dir(destino)
+    doLast {
+        configurations.natives.files.each { jar ->
+            def abi = jar.name.replaceAll(/.*natives-(.*)\.jar/, '$1')
+            copy {
+                from zipTree(jar)
+                into destino.get().dir(abi)
+                include '*.so'
+            }
+        }
+    }
+}
+tasks.matching { it.name.contains('JniLibFolders') }.configureEach { dependsOn 'copiarNativas' }

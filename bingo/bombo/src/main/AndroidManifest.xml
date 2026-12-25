@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+    <application>
+        <activity android:name=".MainActivity" android:exported="false" android:theme="@style/TemaBingo" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>
