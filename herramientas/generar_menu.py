@@ -148,6 +148,26 @@ def numero(n, alto, color):
     return im
 
 
+def portada_mus():
+    p = piezas("mus")
+    im = radial(W, H, (44, 150, 96), (14, 66, 46), 480, 120, 640)
+
+    def persona(i, x, y, t, ojos, boca):
+        f = p[f"cara_{i}"].copy()
+        f.alpha_composite(p["ojos_" + ojos], (70, 66))
+        f.alpha_composite(p["boca_" + boca], (90, 142))
+        poner(im, f, x, y, t)
+
+    persona(6, 88, 160, 190, "normal", "normal")
+    persona(0, 268, 128, 236, "guino", "habla")
+    persona(4, 872, 160, 190, "normal", "lengua")
+    persona(1, 696, 128, 226, "cejas", "normal")
+    for k, c in enumerate((9, 22, 37, 10)):
+        d = k - 1.5
+        poner(im, p[f"carta_{c}"], 484 + d * 82, 176 + d * d * 9, 132, -d * 11)
+    return im
+
+
 BOLAS = ((198, 47, 59), (37, 99, 196), (23, 128, 78), (180, 87, 10), (122, 60, 184), (11, 122, 140), (184, 45, 124), (91, 99, 0), (62, 74, 107))
 
 
@@ -190,7 +210,7 @@ def portada_bingo():
     return im
 
 
-PORTADAS = {"diamantes": portada_diamantes, "torres": portada_torres, "celulas": portada_celulas, "bingo": portada_bingo}
+PORTADAS = {"diamantes": portada_diamantes, "torres": portada_torres, "celulas": portada_celulas, "mus": portada_mus, "bingo": portada_bingo}
 
 
 def rematar(im):
@@ -212,10 +232,10 @@ def menu():
     p = {"portada_" + n: rematar(f()) for n, f in PORTADAS.items()}
     p["panel"] = base["panel"]
     p["blanco"] = Image.new("RGBA", (8, 8), (255, 255, 255, 255))
-    ancho, y, sitios = 1024, 2, {}
-    for n in PORTADAS:
-        sitios["portada_" + n] = (2, y)
-        y += H + 4
+    ancho, y, sitios = 2048, 2, {}
+    for i, n in enumerate(PORTADAS):  # de dos en dos, para que la hoja no pase de 2048
+        sitios["portada_" + n] = (2 + i % 2 * (W + 4), y + i // 2 * (H + 4))
+    y += (len(PORTADAS) + 1) // 2 * (H + 4)
     sitios["panel"], sitios["blanco"] = (2, y), (110, y + 4)
     y += 104
     alto = 1024

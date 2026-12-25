@@ -1,0 +1,503 @@
+juego.png
+size: 2048,2048
+format: RGBA8888
+filter: MipMapLinearLinear,Linear
+repeat: none
+carta_0
+  rotate: false
+  xy: 2, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_1
+  rotate: false
+  xy: 206, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_2
+  rotate: false
+  xy: 410, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_3
+  rotate: false
+  xy: 614, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_4
+  rotate: false
+  xy: 818, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_5
+  rotate: false
+  xy: 1022, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_6
+  rotate: false
+  xy: 1226, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_7
+  rotate: false
+  xy: 1430, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_8
+  rotate: false
+  xy: 1634, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_9
+  rotate: false
+  xy: 1838, 2
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_10
+  rotate: false
+  xy: 2, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_11
+  rotate: false
+  xy: 206, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_12
+  rotate: false
+  xy: 410, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_13
+  rotate: false
+  xy: 614, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_14
+  rotate: false
+  xy: 818, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_15
+  rotate: false
+  xy: 1022, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_16
+  rotate: false
+  xy: 1226, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_17
+  rotate: false
+  xy: 1430, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_18
+  rotate: false
+  xy: 1634, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_19
+  rotate: false
+  xy: 1838, 316
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_20
+  rotate: false
+  xy: 2, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_21
+  rotate: false
+  xy: 206, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_22
+  rotate: false
+  xy: 410, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_23
+  rotate: false
+  xy: 614, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_24
+  rotate: false
+  xy: 818, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_25
+  rotate: false
+  xy: 1022, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_26
+  rotate: false
+  xy: 1226, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_27
+  rotate: false
+  xy: 1430, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_28
+  rotate: false
+  xy: 1634, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_29
+  rotate: false
+  xy: 1838, 630
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_30
+  rotate: false
+  xy: 2, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_31
+  rotate: false
+  xy: 206, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_32
+  rotate: false
+  xy: 410, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_33
+  rotate: false
+  xy: 614, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_34
+  rotate: false
+  xy: 818, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_35
+  rotate: false
+  xy: 1022, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_36
+  rotate: false
+  xy: 1226, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_37
+  rotate: false
+  xy: 1430, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_38
+  rotate: false
+  xy: 1634, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+carta_39
+  rotate: false
+  xy: 1838, 944
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+dorso
+  rotate: false
+  xy: 2, 1258
+  size: 200, 310
+  orig: 200, 310
+  offset: 0, 0
+  index: -1
+cara_0
+  rotate: false
+  xy: 206, 1258
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+cara_1
+  rotate: false
+  xy: 450, 1258
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+cara_2
+  rotate: false
+  xy: 694, 1258
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+cara_3
+  rotate: false
+  xy: 938, 1258
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+cara_4
+  rotate: false
+  xy: 1182, 1258
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+cara_5
+  rotate: false
+  xy: 1426, 1258
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+cara_6
+  rotate: false
+  xy: 1670, 1258
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+cara_7
+  rotate: false
+  xy: 2, 1572
+  size: 240, 240
+  orig: 240, 240
+  offset: 0, 0
+  index: -1
+resplandor
+  rotate: false
+  xy: 246, 1572
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+panel
+  rotate: false
+  xy: 410, 1572
+  size: 100, 100
+  split: 40, 40, 40, 40
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+icono_sena
+  rotate: false
+  xy: 514, 1572
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_wifi
+  rotate: false
+  xy: 614, 1572
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_flecha
+  rotate: false
+  xy: 714, 1572
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_pausa
+  rotate: false
+  xy: 814, 1572
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_pista
+  rotate: false
+  xy: 914, 1572
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_estrella
+  rotate: false
+  xy: 1014, 1572
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+ojos_normal
+  rotate: false
+  xy: 1114, 1572
+  size: 100, 80
+  orig: 100, 80
+  offset: 0, 0
+  index: -1
+ojos_cejas
+  rotate: false
+  xy: 1218, 1572
+  size: 100, 80
+  orig: 100, 80
+  offset: 0, 0
+  index: -1
+ojos_guino
+  rotate: false
+  xy: 1322, 1572
+  size: 100, 80
+  orig: 100, 80
+  offset: 0, 0
+  index: -1
+ojos_cerrados
+  rotate: false
+  xy: 1426, 1572
+  size: 100, 80
+  orig: 100, 80
+  offset: 0, 0
+  index: -1
+amarraco
+  rotate: false
+  xy: 1530, 1572
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+piedra
+  rotate: false
+  xy: 1598, 1572
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+boca_normal
+  rotate: false
+  xy: 1666, 1572
+  size: 70, 60
+  orig: 70, 60
+  offset: 0, 0
+  index: -1
+boca_habla
+  rotate: false
+  xy: 1740, 1572
+  size: 70, 60
+  orig: 70, 60
+  offset: 0, 0
+  index: -1
+boca_muerde
+  rotate: false
+  xy: 1814, 1572
+  size: 70, 60
+  orig: 70, 60
+  offset: 0, 0
+  index: -1
+boca_muerde_lado
+  rotate: false
+  xy: 1888, 1572
+  size: 70, 60
+  orig: 70, 60
+  offset: 0, 0
+  index: -1
+boca_lengua
+  rotate: false
+  xy: 1962, 1572
+  size: 70, 60
+  orig: 70, 60
+  offset: 0, 0
+  index: -1
+boca_lengua_lado
+  rotate: false
+  xy: 2, 1816
+  size: 70, 60
+  orig: 70, 60
+  offset: 0, 0
+  index: -1
+boca_torcida
+  rotate: false
+  xy: 76, 1816
+  size: 70, 60
+  orig: 70, 60
+  offset: 0, 0
+  index: -1
+blanco
+  rotate: false
+  xy: 150, 1816
+  size: 40, 40
+  orig: 40, 40
+  offset: 0, 0
+  index: -1

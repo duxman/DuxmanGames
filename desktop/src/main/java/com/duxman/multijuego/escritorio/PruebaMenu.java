@@ -53,7 +53,7 @@ public final class PruebaMenu extends Multijuego {
                 abiertas += "C";
             }
         };
-        List<Ficha> juegos = new ArrayList<Ficha>(Catalogo.juegos(bombo, cartones));
+        List<Ficha> juegos = new ArrayList<Ficha>(Catalogo.juegos(bombo, cartones, new EnlaceLocal()));
         int n = a.length > 4 ? Integer.parseInt(a[4]) : juegos.size();
         for (int i = 0; juegos.size() < n; i++) {
             juegos.add(juegos.get(i));

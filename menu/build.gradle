@@ -12,4 +12,5 @@ dependencies {
     api project(':diamantes')
     api project(':torres')
     api project(':celulas')
+    api project(':mus')
 }

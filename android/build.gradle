@@ -9,8 +9,8 @@ android {
         applicationId 'com.duxman.multijuego'
         minSdk 26
         targetSdk 35
-        versionCode 2
-        versionName '0.2'
+        versionCode 3
+        versionName '0.3'
         // x86_64 solo hace falta en emuladores: gradle -Pemulador
         ndk { abiFilters.addAll(['arm64-v8a', 'armeabi-v7a'] + (project.hasProperty('emulador') ? ['x86_64'] : [])) }
     }

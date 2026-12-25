@@ -19,7 +19,7 @@ public class Lanzador extends AndroidApplication {
         c.useAccelerometer = false;
         c.useCompass = false;
         initialize(new Multijuego(Catalogo.juegos(abrir(com.duxman.bingo.bombo.MainActivity.class),
-            abrir(com.duxman.bingo.cartones.MainActivity.class))), c);
+            abrir(com.duxman.bingo.cartones.MainActivity.class), new EnlaceWifi(this))), c);
     }
 
     private Runnable abrir(final Class<? extends Activity> pantalla) {

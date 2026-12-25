@@ -21,6 +21,6 @@ public final class Escritorio {
         c.setTitle("Multijuego");
         c.setWindowedMode(450, 900);
         c.useVsync(true);
-        new Lwjgl3Application(new Multijuego(Catalogo.juegos(avisar, avisar)), c);
+        new Lwjgl3Application(new Multijuego(Catalogo.juegos(avisar, avisar, new EnlaceLocal())), c);
     }
 }

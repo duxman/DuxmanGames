@@ -12,7 +12,7 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = 'multijuego'
-include 'base', 'diamantes', 'torres', 'celulas', 'menu', 'desktop'
+include 'base', 'diamantes', 'torres', 'celulas', 'mus', 'menu', 'desktop'
 
 // Los módulos de Android (la app y el bingo) solo se cargan si hay un SDK (Android Studio crea local.properties).
 if (System.getenv('ANDROID_HOME') || file('local.properties').exists()) {
