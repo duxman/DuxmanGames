@@ -1,0 +1,167 @@
+juego.png
+size: 2048,1024
+format: RGBA8888
+filter: MipMapLinearLinear,Linear
+repeat: none
+borde_0
+  rotate: false
+  xy: 2, 2
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+cuerpo_0
+  rotate: false
+  xy: 286, 2
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+borde_1
+  rotate: false
+  xy: 570, 2
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+cuerpo_1
+  rotate: false
+  xy: 854, 2
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+borde_2
+  rotate: false
+  xy: 1138, 2
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+cuerpo_2
+  rotate: false
+  xy: 1422, 2
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+borde_3
+  rotate: false
+  xy: 1706, 2
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+cuerpo_3
+  rotate: false
+  xy: 2, 286
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+borde_4
+  rotate: false
+  xy: 286, 286
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+cuerpo_4
+  rotate: false
+  xy: 570, 286
+  size: 280, 280
+  orig: 280, 280
+  offset: 0, 0
+  index: -1
+aro
+  rotate: false
+  xy: 854, 286
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+resplandor
+  rotate: false
+  xy: 1114, 286
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+dedo
+  rotate: false
+  xy: 1278, 286
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+panel
+  rotate: false
+  xy: 1410, 286
+  size: 100, 100
+  split: 40, 40, 40, 40
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+burbuja
+  rotate: false
+  xy: 1514, 286
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+muro
+  rotate: false
+  xy: 1614, 286
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_reloj
+  rotate: false
+  xy: 1714, 286
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_pausa
+  rotate: false
+  xy: 1814, 286
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_pista
+  rotate: false
+  xy: 1914, 286
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_estrella
+  rotate: false
+  xy: 2, 570
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+tubo
+  rotate: false
+  xy: 102, 570
+  size: 16, 64
+  orig: 16, 64
+  offset: 0, 0
+  index: -1
+bola
+  rotate: false
+  xy: 122, 570
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+blanco
+  rotate: false
+  xy: 190, 570
+  size: 40, 40
+  orig: 40, 40
+  offset: 0, 0
+  index: -1

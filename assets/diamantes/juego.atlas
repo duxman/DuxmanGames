@@ -1,0 +1,202 @@
+juego.png
+size: 1024,1024
+format: RGBA8888
+filter: MipMapLinearLinear,Linear
+repeat: none
+gema0
+  rotate: false
+  xy: 2, 2
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+gema1
+  rotate: false
+  xy: 174, 2
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+gema2
+  rotate: false
+  xy: 346, 2
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+gema3
+  rotate: false
+  xy: 518, 2
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+gema4
+  rotate: false
+  xy: 690, 2
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+gema5
+  rotate: false
+  xy: 2, 174
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+arcoiris
+  rotate: false
+  xy: 174, 174
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+fila1
+  rotate: false
+  xy: 346, 174
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+columna1
+  rotate: false
+  xy: 518, 174
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+cruz1
+  rotate: false
+  xy: 690, 174
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+fila2
+  rotate: false
+  xy: 2, 346
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+columna2
+  rotate: false
+  xy: 174, 346
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+cruz2
+  rotate: false
+  xy: 346, 346
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+fila3
+  rotate: false
+  xy: 518, 346
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+columna3
+  rotate: false
+  xy: 690, 346
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+cruz3
+  rotate: false
+  xy: 2, 518
+  size: 168, 168
+  orig: 168, 168
+  offset: 0, 0
+  index: -1
+resplandor
+  rotate: false
+  xy: 174, 518
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+hielo1
+  rotate: false
+  xy: 338, 518
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+hielo2
+  rotate: false
+  xy: 470, 518
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+casilla
+  rotate: false
+  xy: 602, 518
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+panel
+  rotate: false
+  xy: 734, 518
+  size: 100, 100
+  split: 40, 40, 40, 40
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+icono_pausa
+  rotate: false
+  xy: 838, 518
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_pista
+  rotate: false
+  xy: 2, 690
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_estrella
+  rotate: false
+  xy: 102, 690
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_bien
+  rotate: false
+  xy: 202, 690
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+rayo
+  rotate: false
+  xy: 302, 690
+  size: 16, 64
+  orig: 16, 64
+  offset: 0, 0
+  index: -1
+fragmento
+  rotate: false
+  xy: 322, 690
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+blanco
+  rotate: false
+  xy: 358, 690
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1

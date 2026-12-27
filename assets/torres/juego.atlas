@@ -1,0 +1,363 @@
+juego.png
+size: 2048,1024
+format: RGBA8888
+filter: MipMapLinearLinear,Linear
+repeat: none
+alcance
+  rotate: false
+  xy: 2, 2
+  size: 500, 500
+  orig: 500, 500
+  offset: 0, 0
+  index: -1
+castillo
+  rotate: false
+  xy: 506, 2
+  size: 216, 216
+  orig: 216, 216
+  offset: 0, 0
+  index: -1
+enemigo_jefe
+  rotate: false
+  xy: 726, 2
+  size: 216, 216
+  orig: 216, 216
+  offset: 0, 0
+  index: -1
+resplandor
+  rotate: false
+  xy: 946, 2
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+torre_ballesta
+  rotate: false
+  xy: 1110, 2
+  size: 152, 140
+  orig: 152, 140
+  offset: 0, 0
+  index: -1
+torre_canon
+  rotate: false
+  xy: 1266, 2
+  size: 152, 140
+  orig: 152, 140
+  offset: 0, 0
+  index: -1
+torre_hielo
+  rotate: false
+  xy: 1422, 2
+  size: 152, 140
+  orig: 152, 140
+  offset: 0, 0
+  index: -1
+torre_rayo
+  rotate: false
+  xy: 1578, 2
+  size: 152, 140
+  orig: 152, 140
+  offset: 0, 0
+  index: -1
+torre_laser
+  rotate: false
+  xy: 1734, 2
+  size: 152, 140
+  orig: 152, 140
+  offset: 0, 0
+  index: -1
+camino_recto
+  rotate: false
+  xy: 1890, 2
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+camino_curva
+  rotate: false
+  xy: 2, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+arbol
+  rotate: false
+  xy: 134, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+pino
+  rotate: false
+  xy: 266, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+cactus
+  rotate: false
+  xy: 398, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+roca
+  rotate: false
+  xy: 530, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+cristal
+  rotate: false
+  xy: 662, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+casilla
+  rotate: false
+  xy: 794, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+pie_ballesta
+  rotate: false
+  xy: 926, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+cabeza_ballesta
+  rotate: false
+  xy: 1058, 506
+  size: 152, 128
+  orig: 152, 128
+  offset: 0, 0
+  index: -1
+pie_canon
+  rotate: false
+  xy: 1214, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+cabeza_canon
+  rotate: false
+  xy: 1346, 506
+  size: 152, 128
+  orig: 152, 128
+  offset: 0, 0
+  index: -1
+pie_hielo
+  rotate: false
+  xy: 1502, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+cabeza_hielo
+  rotate: false
+  xy: 1634, 506
+  size: 152, 128
+  orig: 152, 128
+  offset: 0, 0
+  index: -1
+pie_rayo
+  rotate: false
+  xy: 1790, 506
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+cabeza_rayo
+  rotate: false
+  xy: 2, 638
+  size: 152, 128
+  orig: 152, 128
+  offset: 0, 0
+  index: -1
+pie_laser
+  rotate: false
+  xy: 158, 638
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+cabeza_laser
+  rotate: false
+  xy: 290, 638
+  size: 152, 128
+  orig: 152, 128
+  offset: 0, 0
+  index: -1
+enemigo_soldado
+  rotate: false
+  xy: 446, 638
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+enemigo_corredor
+  rotate: false
+  xy: 578, 638
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+enemigo_blindado
+  rotate: false
+  xy: 710, 638
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+enemigo_volador
+  rotate: false
+  xy: 842, 638
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+enemigo_enjambre
+  rotate: false
+  xy: 974, 638
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+enemigo_sanador
+  rotate: false
+  xy: 1106, 638
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+panel
+  rotate: false
+  xy: 1238, 638
+  size: 100, 100
+  split: 40, 40, 40, 40
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+moneda
+  rotate: false
+  xy: 1342, 638
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_pausa
+  rotate: false
+  xy: 1442, 638
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_jugar
+  rotate: false
+  xy: 1542, 638
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_pista
+  rotate: false
+  xy: 1642, 638
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_estrella
+  rotate: false
+  xy: 1742, 638
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_corazon
+  rotate: false
+  xy: 1842, 638
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_candado
+  rotate: false
+  xy: 1942, 638
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_mejorar
+  rotate: false
+  xy: 2, 770
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_cerrar
+  rotate: false
+  xy: 102, 770
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+sombra
+  rotate: false
+  xy: 202, 770
+  size: 128, 64
+  orig: 128, 64
+  offset: 0, 0
+  index: -1
+haz
+  rotate: false
+  xy: 334, 770
+  size: 16, 64
+  orig: 16, 64
+  offset: 0, 0
+  index: -1
+bala
+  rotate: false
+  xy: 354, 770
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+copo
+  rotate: false
+  xy: 406, 770
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+blanco
+  rotate: false
+  xy: 458, 770
+  size: 40, 40
+  orig: 40, 40
+  offset: 0, 0
+  index: -1
+fragmento
+  rotate: false
+  xy: 502, 770
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+mata
+  rotate: false
+  xy: 538, 770
+  size: 48, 32
+  orig: 48, 32
+  offset: 0, 0
+  index: -1
+flecha
+  rotate: false
+  xy: 590, 770
+  size: 64, 32
+  orig: 64, 32
+  offset: 0, 0
+  index: -1
