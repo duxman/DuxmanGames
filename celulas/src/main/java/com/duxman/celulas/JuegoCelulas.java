@@ -17,6 +17,8 @@ import com.duxman.celulas.motor.Camino;
 import com.duxman.celulas.motor.Fase;
 import com.duxman.celulas.motor.Mapa;
 import com.duxman.celulas.motor.Partida;
+import com.duxman.celulas.motor.Potenciador;
+import com.duxman.celulas.motor.Suceso;
 import com.duxman.celulas.vista.Ambiente;
 import com.duxman.celulas.vista.Guardado;
 import com.duxman.celulas.vista.Pincel;
@@ -46,7 +48,8 @@ public class JuegoCelulas extends ApplicationAdapter {
     private static final Color ORO = Color.valueOf("ffd04a");
     private static final Color ROJO = Color.valueOf("ff5f74");
 
-    protected enum Accion { JUGAR, SIGUIENTE, REPETIR, OTRA_VEZ, PAUSA, CONTINUAR, SONIDO, INICIO, MENU, CONSEJO, VELOCIDAD }
+    protected enum Accion { JUGAR, SIGUIENTE, REPETIR, OTRA_VEZ, PAUSA, CONTINUAR, SONIDO, INICIO, MENU, CONSEJO, VELOCIDAD, CONTRAATAQUE,
+        ESCUDO, ENERGIA, HIELO, FURIA }
 
     private static final class Boton {
         final Accion accion;
@@ -90,6 +93,13 @@ public class JuegoCelulas extends ApplicationAdapter {
     private float consejoVida;
     private float finEn = -1;
     private boolean avisadaFiebre;
+    /** Si había algún ataque sin responder en el fotograma anterior. */
+    private boolean atacado;
+    private boolean sabeContraatacar;
+    /** Potenciadores con los que se empezó: si no se gana la fase, los de las cápsulas no se quedan. */
+    private final int[] alEmpezar = new int[Potenciador.values().length];
+    /** El que se gana al terminar, o null. */
+    private Potenciador premio;
 
     /** El dedo empezó fuera de las células propias: corta los caminos que cruce. */
     private boolean cortando;
@@ -166,8 +176,10 @@ public class JuegoCelulas extends ApplicationAdapter {
         consejos = CONSEJOS_POR_FASE;
         consejoVida = 0;
         finEn = -1;
-        avisadaFiebre = false;
-        sabeAbrir = sabeCortar = false;
+        avisadaFiebre = atacado = false;
+        sabeAbrir = sabeCortar = sabeContraatacar = false;
+        premio = null;
+        System.arraycopy(guardado.potenciadores, 0, alEmpezar, 0, alEmpezar.length);
         soltar();
         pantalla = Pantalla.PARTIDA;
         pulsado = null;
@@ -179,7 +191,10 @@ public class JuegoCelulas extends ApplicationAdapter {
                 decir("Corta tu camino con el dedo y lanza su energía", 12);
                 break;
             case 3:
-                decir("Con 30 de energía, dos caminos; con 80, tres", 12);
+                decir("Cada bola dorada es un camino que puedes abrir", 12);
+                break;
+            case 4:
+                decir("Conquista la célula con ficha y ganas un potenciador", 12);
                 break;
             case 6:
                 decir("Los caminos no pueden cruzar las piedras", 8);
@@ -210,7 +225,20 @@ public class JuegoCelulas extends ApplicationAdapter {
             }
             partida.avanzar(dt);
         }
+        for (Suceso s : partida.sucesos) {
+            if (s.tipo == Suceso.Tipo.CAPSULA && s.dueno == Partida.PERSONA) {
+                guardado.ganar(Potenciador.values()[s.antes]);
+            }
+        }
         placa.avanzar(dt);
+        boolean ahora = porResponder() > 0;
+        if (ahora && !atacado) {
+            r.sonar("alarma", .7f, 1);
+            if (!sabeContraatacar && fase.numero <= 8) {
+                decir("¡Te atacan! Devuélvelo: es gratis", 6);
+            }
+        }
+        atacado = ahora;
         if (placa.desde >= 0 && partida.dueno[placa.desde] != Partida.PERSONA) {
             // La han conquistado mientras se trazaba el camino.
             soltar();
@@ -263,18 +291,79 @@ public class JuegoCelulas extends ApplicationAdapter {
             guardado.estrellas += estrellas;
             guardado.fase++;
             guardado.olvidarMapa();
+            if (estrellas == 3) {
+                premiar();
+            }
         } else {
+            perderCapsulas();
             j.perder(fase.numero, partida.segundos(), fase.marca);
             if (j.derrotasSeguidas % CAMBIO_DE_MAPA == 0) {
                 guardado.olvidarMapa();
             } else {
                 guardado.ablandar(.08f);
             }
+            if (j.derrotasSeguidas % 2 == 0) {
+                premiar();
+            }
         }
         guardado.guardar();
         r.sonar(bien ? "ganar" : "perder", .9f, 1);
         pulsado = null;
         pantalla = bien ? Pantalla.GANADA : Pantalla.PERDIDA;
+    }
+
+    private void premiar() {
+        premio = Potenciador.values()[MathUtils.random(Potenciador.values().length - 1)];
+        guardado.ganar(premio);
+    }
+
+    private void perderCapsulas() {
+        for (int i = 0; i < alEmpezar.length; i++) {
+            guardado.potenciadores[i] = Math.min(guardado.potenciadores[i], alEmpezar[i]);
+        }
+    }
+
+    /** Ataques que se están recibiendo y aún no se han devuelto. */
+    private int porResponder() {
+        int n = 0;
+        for (Camino c : partida.caminos) {
+            if (partida.dueno[c.a] == Partida.PERSONA && partida.sinRespuesta(c)) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    private void contraatacar() {
+        if (partida.contraatacar(Partida.PERSONA) > 0) {
+            sabeContraatacar = true;
+            soltar();
+        }
+    }
+
+    /** Toca un potenciador: los que valen para toda la placa se usan ya; los demás esperan a que se toque una célula. */
+    private void tocarPotenciador(Potenciador q) {
+        boolean era = placa.eligiendo == q;
+        soltar();
+        if (guardado.potenciadores[q.ordinal()] <= 0) {
+            decir(q.nombre + ": gánalo en las células con ficha o con tres estrellas", 4);
+            r.sonar("error", .6f, 1);
+        } else if (q.conCelula) {
+            placa.eligiendo = era ? null : q;
+            if (!era) {
+                decir(q.nombre + ": toca una célula tuya", 6);
+            }
+        } else {
+            gastar(q, -1);
+        }
+    }
+
+    private void gastar(Potenciador q, int celula) {
+        if (partida.usar(q, celula)) {
+            guardado.potenciadores[q.ordinal()]--;
+            r.sonar("potenciador", .8f, 1);
+            decir(q.nombre + ": " + q.efecto, 4);
+        }
     }
 
     private void decir(String s, float dura) {
@@ -285,7 +374,15 @@ public class JuegoCelulas extends ApplicationAdapter {
     @Override
     public void pause() {
         if (guardado != null) {
-            guardado.guardar();
+            if (partida != null && (pantalla == Pantalla.PARTIDA || pantalla == Pantalla.PAUSA)) {
+                // Si Android cierra la app a media partida, las cápsulas de esta fase no cuentan.
+                int[] ahora = guardado.potenciadores.clone();
+                perderCapsulas();
+                guardado.guardar();
+                System.arraycopy(ahora, 0, guardado.potenciadores, 0, ahora.length);
+            } else {
+                guardado.guardar();
+            }
             if (pantalla == Pantalla.PARTIDA && finEn < 0) {
                 soltar();
                 pantalla = Pantalla.PAUSA;
@@ -317,6 +414,7 @@ public class JuegoCelulas extends ApplicationAdapter {
         cortando = false;
         elegida = -1;
         placa.desde = placa.hacia = -1;
+        placa.eligiendo = null;
     }
 
     private void abrir(int de, int a) {
@@ -330,10 +428,8 @@ public class JuegoCelulas extends ApplicationAdapter {
                 decir("Hay algo en medio: el camino tiene que ir recto", 4);
                 break;
             case LLENA:
-                float e = partida.energia[de];
-                decir(e < Partida.PARA_DOS ? "Para dos caminos necesita " + Math.round(Partida.PARA_DOS) + " de energía"
-                    : e < Partida.PARA_TRES ? "Para tres caminos necesita " + Math.round(Partida.PARA_TRES) + " de energía"
-                    : "Ya tiene tres caminos: corta alguno", 4);
+                decir(partida.huecos(de) >= partida.maxHuecos(de) ? "No le quedan caminos: corta alguno"
+                    : "Para otro camino tiene que llegar a " + Math.round(partida.huecos(de) == 1 ? Partida.PARA_DOS : Partida.PARA_TRES), 4);
                 break;
             case SIN_ENERGIA:
                 decir("No llega: hacen falta " + MathUtils.ceil(partida.precio(de, a) + 2) + " de energía", 4);
@@ -383,7 +479,14 @@ public class JuegoCelulas extends ApplicationAdapter {
             }
             int c = elegida >= 0 ? placa.celulaEn(toque.x, toque.y) : placa.celulaTocada(toque.x, toque.y);
             placa.dedo.set(toque);
-            if (elegida >= 0 && c >= 0 && c != elegida) {
+            if (placa.eligiendo != null) {
+                Potenciador q = placa.eligiendo;
+                int cual = placa.celulaEn(toque.x, toque.y);
+                soltar();
+                if (cual >= 0) {
+                    gastar(q, cual);
+                }
+            } else if (elegida >= 0 && c >= 0 && c != elegida) {
                 // Segundo toque: el camino va de la célula elegida a esta.
                 int de = elegida;
                 soltar();
@@ -440,7 +543,15 @@ public class JuegoCelulas extends ApplicationAdapter {
                 int de = placa.desde, a = placa.celulaEn(toque.x, toque.y);
                 boolean otraVez = elegida == de;
                 soltar();
-                if (a == de && !otraVez) {
+                if (a == de && !otraVez && placa.sinRespuesta(de)) {
+                    // Tocar una célula atacada devuelve sus ataques.
+                    for (Camino c : new ArrayList<Camino>(partida.caminos)) {
+                        if (c.a == de && partida.sinRespuesta(c)) {
+                            partida.abrir(Partida.PERSONA, de, c.de);
+                            sabeContraatacar = true;
+                        }
+                    }
+                } else if (a == de && !otraVez) {
                     elegida = placa.desde = placa.hacia = de;
                     placa.dedo.set(toque);
                 } else if (a >= 0 && a != de) {
@@ -489,12 +600,18 @@ public class JuegoCelulas extends ApplicationAdapter {
     }
 
     private void hacer(Accion a) {
-        r.sonar("boton", .8f, 1);
+        if (a != Accion.CONTRAATAQUE) {
+            r.sonar("boton", .8f, 1);
+        }
         switch (a) {
             case JUGAR:
             case SIGUIENTE:
             case REPETIR:
             case OTRA_VEZ:
+                if (a == Accion.REPETIR) {
+                    perderCapsulas();
+                    guardado.guardar();
+                }
                 prepararFase();
                 break;
             case PAUSA:
@@ -513,6 +630,10 @@ public class JuegoCelulas extends ApplicationAdapter {
                 anfitrion.volverAlMenu();
                 break;
             case INICIO:
+                if (pantalla == Pantalla.PAUSA) {
+                    perderCapsulas();
+                    guardado.guardar();
+                }
                 peticion++;
                 partida = null;
                 pantalla = Pantalla.INICIO;
@@ -524,6 +645,19 @@ public class JuegoCelulas extends ApplicationAdapter {
                 break;
             case VELOCIDAD:
                 rapido = !rapido;
+                break;
+            case CONTRAATAQUE:
+                if (jugable()) {
+                    contraatacar();
+                }
+                break;
+            case ESCUDO:
+            case ENERGIA:
+            case HIELO:
+            case FURIA:
+                if (jugable()) {
+                    tocarPotenciador(Potenciador.valueOf(a.name()));
+                }
                 break;
             default:
                 break;
@@ -662,7 +796,7 @@ public class JuegoCelulas extends ApplicationAdapter {
 
     private void dibujarPartida() {
         float w = ancho(), h = alto();
-        float arriba = 146 + margenArriba, abajo = 120 + margenAbajo;
+        float arriba = 146 + margenArriba, abajo = 224 + margenAbajo;
         float u = Math.min(w / Mapa.ANCHO, (h - arriba - abajo) / Mapa.ALTO);
         placa.situar((w - u * Mapa.ANCHO) / 2, abajo + (h - arriba - abajo - u * Mapa.ALTO) / 2, u);
         placa.dibujar();
@@ -712,16 +846,57 @@ public class JuegoCelulas extends ApplicationAdapter {
         p.color(FONDO_PANEL, .86f);
         p.batch.draw(r.blanco, 0, 0, w, abajo);
         p.normal();
-        float y = abajo - 60;
-        boton(Accion.CONSEJO, null, 62, y, 92, 84, consejos > 0 ? NARANJA : GRIS, 0);
-        imagen(r.pista, 62, y, 62, Color.WHITE);
-        imagen(r.bola, 101, y + 33, 36, ORO);
-        p.texto(String.valueOf(consejos), 101, y + 33, 26, FONDO_PANEL);
-        boton(Accion.VELOCIDAD, rapido ? "×2" : "×1", w - 62, y, 92, 84, rapido ? AZUL : PANEL_CLARO, 40);
+        float y = abajo - 164;
+        boton(Accion.CONSEJO, null, 60, y, 92, 92, consejos > 0 ? NARANJA : GRIS, 0);
+        imagen(r.pista, 60, y, 62, Color.WHITE);
+        cuantos(consejos, 98, y + 36);
+        boton(Accion.VELOCIDAD, rapido ? "×2" : "×1", w - 60, y, 92, 92, rapido ? AZUL : PANEL_CLARO, 40);
+        Potenciador[] todos = Potenciador.values();
+        float x0 = 124, paso = (w - 2 * x0) / todos.length;
+        for (Potenciador q : todos) {
+            potenciador(q, x0 + paso * (q.ordinal() + .5f), y, paso - 14);
+        }
+
+        // Encima, el mensaje y, si hay ataques sin devolver, el botón para hacerlo.
+        y = abajo - 58;
+        int ataques = finEn < 0 ? porResponder() : 0;
+        float x1 = w - 14;
+        if (ataques > 0) {
+            float an = mensajeVida > 0 ? 350 : w - 28, bx = x1 - an / 2;
+            boton(Accion.CONTRAATAQUE, null, bx, y, an, 88, ROJO, 0);
+            String s = "¡Contraataca!";
+            float tam = 38, l = p.ancho(s, tam);
+            imagen(r.contra, bx - l / 2 - 2, y, 44 + 4 * MathUtils.sin(reloj * 10), Color.WHITE);
+            p.texto(s, bx + 26, y, tam, Color.WHITE);
+            x1 -= an + 14;
+        }
         if (mensajeVida > 0 && finEn < 0) {
-            float an = w - 256;
-            p.panel(128, y - 42, an, 84, PANEL, Math.min(1, mensajeVida * 2));
-            p.texto(mensaje, w / 2, y, 34, Color.WHITE, Math.min(1, mensajeVida * 2), an - 40);
+            float alfa = Math.min(1, mensajeVida * 2);
+            p.panel(14, y - 42, x1 - 14, 84, PANEL, alfa);
+            p.texto(mensaje, (14 + x1) / 2, y, 35, Color.WHITE, alfa, x1 - 50);
+        }
+    }
+
+    private void cuantos(int n, float x, float y) {
+        imagen(r.bola, x, y, 38, ORO);
+        p.texto(String.valueOf(n), x, y, 28, FONDO_PANEL);
+    }
+
+    private void potenciador(Potenciador q, float x, float y, float an) {
+        int i = q.ordinal(), n = guardado.potenciadores[i];
+        Color c = VistaPartida.COLOR_POTENCIADOR[i];
+        float queda = q == Potenciador.HIELO ? partida.hielo() : q == Potenciador.FURIA ? partida.furia() : 0;
+        boolean activo = placa.eligiendo == q || queda > 0;
+        if (activo) {
+            p.panel(x - an / 2 - 5, y - 51, an + 10, 102, c, .6f + .4f * MathUtils.sin(reloj * 8));
+        }
+        boton(Accion.valueOf(q.name()), null, x, y, an, 92, n > 0 ? PANEL_CLARO : PANEL, 0);
+        p.color(n > 0 || activo ? c : GRIS, 1);
+        p.centrado(r.potenciadores[i], x, y + 13, 56);
+        p.normal();
+        p.texto(queda > 0 ? MathUtils.ceil(queda) + " s" : q.nombre, x, y - 30, 25, n > 0 || activo ? Color.WHITE : GRIS, 1, an - 12);
+        if (n > 0) {
+            cuantos(n, x + an / 2 - 14, y + 36);
         }
     }
 
@@ -755,7 +930,13 @@ public class JuegoCelulas extends ApplicationAdapter {
         p.texto("Nivel de juego: " + ahora + (cambio == 0 ? "" : " (" + (cambio > 0 ? "+" : "") + cambio + ")"), cx, cy - 15, 38, SUAVE);
         String nota = bien ? estrellas < 3 ? "Tres estrellas: menos de " + minutos(fase.segundosPara(3)) : "La siguiente será más difícil"
             : guardado.hayMapa() ? "Los rivales irán un poco más despacio" : "Probamos con otro mapa";
-        p.texto(nota, cx, cy - 70, 32, SUAVE, 1, 600);
+        if (premio != null) {
+            float an = p.ancho("Ganas: " + premio.nombre, 38);
+            imagen(r.potenciadores[premio.ordinal()], cx - an / 2 - 10, cy - 70, 52, VistaPartida.COLOR_POTENCIADOR[premio.ordinal()]);
+            p.texto("Ganas: " + premio.nombre, cx + 28, cy - 70, 38, Color.WHITE);
+        } else {
+            p.texto(nota, cx, cy - 70, 32, SUAVE, 1, 600);
+        }
         boton(bien ? Accion.SIGUIENTE : Accion.OTRA_VEZ, bien ? "Fase " + guardado.fase : "Otra vez", cx, cy - 170, 520, 116, VERDE, 50);
         boton(Accion.INICIO, "Salir", cx, cy - 302, 520, 96, AZUL, 42);
     }

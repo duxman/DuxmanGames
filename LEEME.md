@@ -6,7 +6,8 @@ Una sola app de Android (8.0 o superior) con un menú para elegir juego: diamant
 - `base`: lo común: letra, pincel, ajuste de sonido y `Ficha`, lo que cada juego cuenta al menú.
 - `diamantes` y `torres`: juegos en Java con libGDX. Solo hay uno cargado a la vez.
 - `celulas`: conquista de células, también en Java con libGDX.
-  - `motor/Partida`: las reglas, en pasos fijos y sin dibujar nada. Abrir un camino cuesta energía según su largo; al cortarlo, lo que queda del lado de la célula vuelve y el resto sale lanzado. Con 30 de energía caben dos caminos y con 80, tres. Desde el segundo 90 hay fiebre: los ataques hacen cada vez más daño.
+  - `motor/Partida`: las reglas, en pasos fijos y sin dibujar nada. Abrir un camino cuesta energía según su largo; al cortarlo, lo que queda del lado de la célula vuelve y el resto sale lanzado. Al llegar a 30 de energía una célula gana su segundo hueco para caminos y a 80 el tercero, y no los pierde aunque gaste. Contraatacar por el camino que te ataca es gratis, no ocupa hueco y lo aparta hasta la mitad. Desde el segundo 90 hay fiebre: los ataques hacen cada vez más daño.
+  - `motor/Potenciador`: escudo, energía, hielo y furia. Salen de células con ficha, de las tres estrellas y de perder dos veces seguidas. Se guardan entre fases, pero los de las fichas solo se conservan si se gana.
   - `ia/Estratega`: prueba cada jugada en una copia de la partida, 20 segundos hacia delante. La usan los rivales, los consejos y los ensayos.
   - `ia/GeneradorFases`: crea seis mapas, los juega imitando a la persona y elige el más reñido de los que se pueden ganar. `ModeloJugador` sube o baja el nivel de los rivales según el resultado. Con poco nivel, los rivales también producen menos energía.
 - `mus`: mus a cuatro, contra la máquina o por wifi, también en Java con libGDX.

@@ -14,12 +14,18 @@ public final class Mapa {
     /** De quién es cada célula al empezar (0 es de nadie) y con cuánta energía. */
     public final int[] dueno;
     public final float[] energia;
+    /** Potenciador que lleva cada célula de nadie, o null. */
+    public final Potenciador[] capsulas;
     /** Cada barrera es un segmento: x1, y1, x2, y2. */
     public final float[][] barreras;
     private final float[] distancia;
     private final boolean[] libre;
 
     public Mapa(float[] x, float[] y, float[] tope, int[] dueno, float[] energia, float[][] barreras) {
+        this(x, y, tope, dueno, energia, barreras, new Potenciador[x.length]);
+    }
+
+    public Mapa(float[] x, float[] y, float[] tope, int[] dueno, float[] energia, float[][] barreras, Potenciador[] capsulas) {
         this.n = x.length;
         this.x = x;
         this.y = y;
@@ -27,6 +33,7 @@ public final class Mapa {
         this.dueno = dueno;
         this.energia = energia;
         this.barreras = barreras;
+        this.capsulas = capsulas;
         distancia = new float[n * n];
         libre = new boolean[n * n];
         for (int a = 0; a < n; a++) {

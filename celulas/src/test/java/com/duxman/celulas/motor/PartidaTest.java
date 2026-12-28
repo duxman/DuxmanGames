@@ -56,17 +56,103 @@ public class PartidaTest {
     }
 
     @Test
-    public void masEnergiaDaMasCaminos() {
-        assertEquals(1, Partida.maxCaminos(29));
-        assertEquals(2, Partida.maxCaminos(30));
-        assertEquals(3, Partida.maxCaminos(80));
+    public void losHuecosCrecenYNoBajan() {
         Mapa m = new Mapa(new float[] {4, 1, 7}, new float[] {1, 4, 4}, new float[] {100, 100, 100}, new int[] {1, 0, 2},
             new float[] {25, 20, 20}, SIN);
         Partida p = new Partida(m, 1);
+        assertEquals(1, p.huecos(0));
         assertTrue(p.abrir(1, 0, 1));
         assertEquals(Partida.Pega.LLENA, p.pega(1, 0, 2));
-        p.energia[0] = 50;
+        p.usar(Potenciador.ENERGIA, 0);
+        assertEquals(2, p.huecos(0));
+        p.energia[0] = 20;
+        pasar(p, .1f);
+        assertEquals("gastar energía no quita huecos", 2, p.huecos(0));
         assertTrue(p.abrir(1, 0, 2));
+    }
+
+    @Test
+    public void contraatacarEsGratisYParaElAtaque() {
+        Partida p = fila(6, 2, 60, 2, 1);
+        p.abrir(2, 1, 0);
+        pasar(p, 1.2f);
+        assertTrue(p.camino(1, 0).conectado);
+        assertTrue(p.sinRespuesta(p.camino(1, 0)));
+        // Sin energía para pagar un camino normal.
+        assertTrue(p.energia[0] < p.precio(0, 1));
+        float antes = p.energia[0];
+        assertEquals(1, p.contraatacar(1));
+        assertEquals(0, p.contraatacar(1));
+        assertEquals("no ocupa hueco", 0, p.usados(0));
+        pasar(p, .5f);
+        assertTrue("aparta al otro casi hasta la mitad: " + p.camino(0, 1).avance, p.camino(0, 1).avance > 1.4f);
+        pasar(p, 1.5f);
+        assertTrue("deja de perder energía", p.energia[0] > antes);
+    }
+
+    @Test
+    public void unDebilAguantaMasSiContraataca() {
+        float[] cuanto = new float[2];
+        for (int k = 0; k < 2; k++) {
+            Partida p = fila(25, 2, 70, 2, 1);
+            p.abrir(2, 1, 0);
+            while (p.dueno[0] == 1 && p.segundos() < 60) {
+                p.paso(Partida.PASO);
+                if (k == 1) {
+                    p.contraatacar(1);
+                }
+            }
+            cuanto[k] = p.segundos();
+        }
+        assertTrue(cuanto[0] + " y " + cuanto[1], cuanto[1] > cuanto[0] * 1.8f);
+    }
+
+    @Test
+    public void escudoHieloYFuria() {
+        Partida p = fila(30, 2, 60, 2, 1);
+        assertFalse("solo en las propias", p.usar(Potenciador.ESCUDO, 1));
+        p.abrir(2, 1, 0);
+        pasar(p, 1);
+        assertTrue(p.usar(Potenciador.ESCUDO, 0));
+        float e = p.energia[0];
+        pasar(p, 3);
+        assertTrue(p.energia[0] > e);
+        Partida q = fila(30, 2, 60, 2, 1);
+        q.abrir(2, 1, 0);
+        pasar(q, 1.5f);
+        q.usar(Potenciador.HIELO, -1);
+        e = q.energia[1];
+        float mia = q.energia[0];
+        pasar(q, 3);
+        assertEquals(e, q.energia[1], .001f);
+        assertTrue(q.energia[0] > mia);
+        float[] queda = new float[2];
+        for (int k = 0; k < 2; k++) {
+            Partida f = fila(80, 0, 90, 2, 1);
+            f.abrir(1, 0, 1);
+            pasar(f, 1);
+            if (k == 1) {
+                f.usar(Potenciador.FURIA, -1);
+            }
+            pasar(f, 4);
+            queda[k] = f.energia[1];
+        }
+        assertTrue(90 - queda[1] > (90 - queda[0]) * 1.6f);
+    }
+
+    @Test
+    public void lasCapsulasSeGananAlConquistar() {
+        Mapa m = new Mapa(new float[] {4, 4, 1}, new float[] {1, 4, 11}, new float[] {100, 100, 100}, new int[] {1, 0, 2},
+            new float[] {40, 5, 40}, SIN, new Potenciador[] {null, Potenciador.HIELO, null});
+        Partida p = new Partida(m, 1);
+        p.abrir(1, 0, 1);
+        pasar(p, 4);
+        assertNull(p.capsulas[1]);
+        boolean visto = false;
+        for (Suceso s : p.sucesos) {
+            visto |= s.tipo == Suceso.Tipo.CAPSULA && s.dueno == 1 && s.antes == Potenciador.HIELO.ordinal();
+        }
+        assertTrue(visto);
     }
 
     @Test

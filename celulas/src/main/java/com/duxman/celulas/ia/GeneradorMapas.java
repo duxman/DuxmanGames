@@ -2,6 +2,7 @@ package com.duxman.celulas.ia;
 
 import com.duxman.celulas.motor.Mapa;
 import com.duxman.celulas.motor.Partida;
+import com.duxman.celulas.motor.Potenciador;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,8 +97,27 @@ public final class GeneradorMapas {
                 return null;
             }
         }
-        Mapa m = new Mapa(x, y, tope, dueno, energia, muros);
+        Mapa m = new Mapa(x, y, tope, dueno, energia, muros, capsulas(fase, dueno, azar.nextLong()));
         return m.conectado() && salidas(m, casa) ? m : null;
+    }
+
+    /** Reparte potenciadores entre las células de nadie: uno al principio y hasta tres más adelante. */
+    private static Potenciador[] capsulas(int fase, int[] dueno, long semilla) {
+        Random azar = new Random(semilla);
+        Potenciador[] c = new Potenciador[dueno.length];
+        int libres = 0;
+        for (int d : dueno) {
+            libres += d == Partida.NADIE ? 1 : 0;
+        }
+        int quedan = Math.min(libres, fase < 5 ? 1 : fase < 12 ? 2 : 3);
+        while (quedan > 0) {
+            int i = azar.nextInt(dueno.length);
+            if (dueno[i] == Partida.NADIE && c[i] == null) {
+                c[i] = Potenciador.values()[azar.nextInt(Potenciador.values().length)];
+                quedan--;
+            }
+        }
+        return c;
     }
 
     /** Cada colonia necesita al menos dos sitios adonde ir. */

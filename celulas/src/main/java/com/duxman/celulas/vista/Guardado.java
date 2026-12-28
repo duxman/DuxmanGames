@@ -5,6 +5,7 @@ import com.badlogic.gdx.Preferences;
 import com.duxman.celulas.ia.GeneradorFases;
 import com.duxman.celulas.ia.ModeloJugador;
 import com.duxman.celulas.motor.Fase;
+import com.duxman.celulas.motor.Potenciador;
 import com.duxman.multijuego.base.Ajustes;
 
 /** Lo que se conserva al cerrar el juego. */
@@ -14,6 +15,9 @@ public final class Guardado {
     public int fase;
     public int estrellas;
     public boolean sonido;
+    /** Cuántos quedan de cada potenciador. Se empieza con uno de cada para poder probarlos. */
+    public final int[] potenciadores = new int[Potenciador.values().length];
+    public static final int MAX_POTENCIADORES = 5;
     /** Mapa ya elegido para la fase actual, para repetirlo igual. Sin mapa, la marca es 0. */
     private long semilla;
     private float nivelRival, marca;
@@ -25,6 +29,9 @@ public final class Guardado {
         jugador.habilidad = p.getFloat("habilidad", jugador.habilidad);
         jugador.ajuste = p.getFloat("ajuste", 0);
         jugador.derrotasSeguidas = p.getInteger("derrotas", 0);
+        for (Potenciador q : Potenciador.values()) {
+            potenciadores[q.ordinal()] = p.getInteger("potenciador_" + q.name(), 1);
+        }
         semilla = p.getLong("semilla", 0);
         nivelRival = p.getFloat("rival", 0);
         marca = p.getFloat("marca", 0);
@@ -35,6 +42,11 @@ public final class Guardado {
         nivelRival = f.nivelRival;
         marca = f.marca;
         guardar();
+    }
+
+    /** Suma un potenciador, si cabe. */
+    public void ganar(Potenciador q) {
+        potenciadores[q.ordinal()] = Math.min(MAX_POTENCIADORES, potenciadores[q.ordinal()] + 1);
     }
 
     public void olvidarMapa() {
@@ -62,6 +74,9 @@ public final class Guardado {
         p.putFloat("habilidad", jugador.habilidad);
         p.putFloat("ajuste", jugador.ajuste);
         p.putInteger("derrotas", jugador.derrotasSeguidas);
+        for (Potenciador q : Potenciador.values()) {
+            p.putInteger("potenciador_" + q.name(), potenciadores[q.ordinal()]);
+        }
         p.putLong("semilla", semilla);
         p.putFloat("rival", nivelRival);
         p.putFloat("marca", marca);

@@ -140,7 +140,12 @@ public final class Estratega {
                     i += (p.atacada[a] > 0 ? 25 : -14) + (m.tope[a] - p.energia[a]) * .1f;
                 } else {
                     // Mejor las que caen pronto, y rematar lo ya empezado.
-                    i += 30 - p.energia[a] * .5f + recibe[a] * 4 + (p.dueno[a] == Partida.NADIE ? 6 : 10);
+                    i += 30 - p.energia[a] * .5f + recibe[a] * 4 + (p.dueno[a] == Partida.NADIE ? 6 : 10) + (p.capsulas[a] != null ? 8 : 0);
+                    Camino ataque = p.camino(a, de);
+                    if (ataque != null) {
+                        // Devolver un ataque es gratis y casi siempre conviene.
+                        i += 40;
+                    }
                 }
                 todas.add(new Jugada(de, a, -1, suelta, i));
             }
@@ -188,7 +193,7 @@ public final class Estratega {
                 v += VALOR_CELULA + p.mapa.tope[i] * .15f + p.energia[i] * ahorro;
             } else if (p.dueno[i] == Partida.NADIE) {
                 // Gastar una célula de nadie acerca su conquista, pero solo si es uno quien la está gastando.
-                v -= atacadaPor(p, i) ? p.energia[i] * 1.1f : p.mapa.energia[i] * 1.1f;
+                v -= (atacadaPor(p, i) ? p.energia[i] : p.mapa.energia[i]) * 1.1f + (p.capsulas[i] != null ? 12 : 0);
             } else {
                 v -= (VALOR_CELULA + p.energia[i]) * PESO;
             }

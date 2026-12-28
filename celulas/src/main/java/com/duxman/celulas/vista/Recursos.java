@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.TimeUtils;
+import com.duxman.celulas.motor.Potenciador;
 import com.duxman.multijuego.base.Letra;
 
 import java.util.HashMap;
@@ -20,7 +21,7 @@ public final class Recursos implements Disposable {
     /** Colores que hay: nadie, la persona y tres rivales. */
     static final int COLONIAS = 5;
     private static final String[] SONIDOS = {"abrir", "conectar", "cortar", "impacto", "llegar", "conquistar", "perdida",
-        "error", "fiebre", "ganar", "perder", "boton"};
+        "error", "potenciador", "hueco", "alarma", "fiebre", "ganar", "perder", "boton"};
 
     private final TextureAtlas atlas;
     private final Letra fuente = new Letra();
@@ -30,7 +31,8 @@ public final class Recursos implements Disposable {
     public final TextureRegion[] bordes = new TextureRegion[COLONIAS];
     public final TextureRegion[] cuerpos = new TextureRegion[COLONIAS];
     public final TextureRegion tubo, bola, aro, burbuja, muro, dedo, resplandor, blanco;
-    public final TextureRegion pausa, pista, estrella, tiempo;
+    public final TextureRegion pausa, pista, estrella, tiempo, contra;
+    public final TextureRegion[] potenciadores = new TextureRegion[Potenciador.values().length];
     public final NinePatch panel;
     public boolean conSonido = true;
 
@@ -53,6 +55,10 @@ public final class Recursos implements Disposable {
         pista = region("icono_pista");
         estrella = region("icono_estrella");
         tiempo = region("icono_reloj");
+        contra = region("icono_contra");
+        for (Potenciador q : Potenciador.values()) {
+            potenciadores[q.ordinal()] = region("icono_" + q.name().toLowerCase(java.util.Locale.ROOT));
+        }
         panel = atlas.createPatch("panel");
         for (String s : SONIDOS) {
             sonidos.put(s, Gdx.audio.newSound(Gdx.files.internal("celulas/sonidos/" + s + ".wav")));

@@ -10,7 +10,7 @@ public final class ModeloJugador {
 
     /** Lo listos que deben ser los rivales en una fase, de 0 a 1. */
     public float exigencia(int fase) {
-        float base = .05f + .75f * (1 - (float) Math.exp(-(fase - 1) / 11f));
+        float base = .04f + .74f * (1 - (float) Math.exp(-(fase - 1) / 16f));
         return Math.max(0, Math.min(1, base + ajuste));
     }
 

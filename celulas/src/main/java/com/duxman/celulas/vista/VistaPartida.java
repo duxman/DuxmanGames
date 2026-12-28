@@ -9,6 +9,7 @@ import com.duxman.celulas.motor.Geometria;
 import com.duxman.celulas.motor.Gota;
 import com.duxman.celulas.motor.Mapa;
 import com.duxman.celulas.motor.Partida;
+import com.duxman.celulas.motor.Potenciador;
 import com.duxman.celulas.motor.Suceso;
 
 /** Dibuja la partida y convierte los toques en células y cortes. */
@@ -16,7 +17,10 @@ public final class VistaPartida {
     /** Los mismos colores que en generar_celulas.py. */
     public static final Color[] COLORES = {Color.valueOf("8a96ac"), Color.valueOf("26d0be"), Color.valueOf("f04e68"),
         Color.valueOf("f7a62c"), Color.valueOf("a66ef6")};
-    private static final Color BIEN = Color.valueOf("7dffb0"), MAL = Color.valueOf("ff5f74"), ORO = Color.valueOf("ffd04a");
+    public static final Color[] COLOR_POTENCIADOR = {Color.valueOf("5fb4ff"), Color.valueOf("ffd04a"), Color.valueOf("9be8ff"),
+        Color.valueOf("ff8a4c")};
+    private static final Color TINTA = Color.valueOf("14122c"), HUECO_USADO = Color.valueOf("178f86");
+    private static final Color BIEN = Color.valueOf("7dffb0"), MAL = Color.valueOf("ff5f74"), SUAVE = Color.valueOf("c9c6ea"), ORO = Color.valueOf("ffd04a");
     /** Radio del cuerpo dentro de su imagen. */
     private static final float RADIO_IMAGEN = .335f;
     private static final float GROSOR = .2f;
@@ -29,12 +33,16 @@ public final class VistaPartida {
     private float reloj;
     /** Tamaño de cada célula en pantalla, que sigue a su energía poco a poco, y golpe de las conquistas. */
     private float[] tamano, golpe;
+    /** Huecos que tenía cada célula propia en el fotograma anterior, para celebrar los nuevos. */
+    private int[] huecos;
 
     /** Célula de la que sale el camino que se está trazando, o -1, y el punto al que apunta el dedo. */
     public int desde = -1;
     public final Vector2 dedo = new Vector2();
     /** Célula sobre la que está el dedo, o -1. */
     public int hacia = -1;
+    /** Potenciador que espera a que se toque una célula propia, o null. */
+    public Potenciador eligiendo;
     /** Jugada que aconseja la IA, o null. */
     public Estratega.Jugada consejo;
     /** Enseña con una mano cómo se traza el primer camino. */
@@ -51,6 +59,8 @@ public final class VistaPartida {
         mapa = nueva.mapa;
         tamano = new float[mapa.n];
         golpe = new float[mapa.n];
+        huecos = new int[mapa.n];
+        eligiendo = null;
         efectos.limpiar();
         desde = hacia = guiaDe = guiaA = -1;
         consejo = null;
@@ -148,6 +158,12 @@ public final class VistaPartida {
             float meta = .86f + .24f * partida.energia[i] / mapa.tope[i];
             tamano[i] += (meta - tamano[i]) * Math.min(1, 6 * dt);
             golpe[i] = Math.max(0, golpe[i] - 2.2f * dt);
+            int h = partida.dueno[i] == Partida.PERSONA ? partida.huecos(i) : 0;
+            if (h > huecos[i] && huecos[i] > 0) {
+                efectos.texto("+1 camino", px(mapa.x[i]), py(mapa.y[i]) + u * .85f, 36, ORO);
+                p.r.sonar("hueco", .6f, 1);
+            }
+            huecos[i] = h;
         }
         for (Camino c : partida.caminos) {
             if (c.choca && MathUtils.randomBoolean(12 * dt)) {
@@ -203,6 +219,14 @@ public final class VistaPartida {
                     p.r.sonar("perdida", .7f, 1);
                 }
                 break;
+            case CAPSULA:
+                Potenciador q = Potenciador.values()[s.antes];
+                if (mio) {
+                    efectos.texto("+1 " + q.nombre, x, y + u, 46, COLOR_POTENCIADOR[s.antes]);
+                    efectos.onda(x, y, u * 4, COLOR_POTENCIADOR[s.antes], .8f);
+                    p.r.sonar("potenciador", .8f, 1);
+                }
+                break;
             case SIN_ENERGIA:
                 if (mio) {
                     efectos.texto("Sin energía", x, y + u * .8f, 34, MAL);
@@ -239,6 +263,9 @@ public final class VistaPartida {
         for (int i = 0; i < mapa.n; i++) {
             celula(i);
         }
+        for (int i = 0; i < mapa.n; i++) {
+            avisos(i);
+        }
         if (consejo != null) {
             aconsejar();
         }
@@ -264,7 +291,9 @@ public final class VistaPartida {
     private final Color tinte = new Color();
 
     private void camino(Camino c) {
-        Color color = COLORES[partida.dueno[c.de]];
+        boolean furia = partida.furia() > 0 && partida.dueno[c.de] == Partida.PERSONA, helado = partida.congelada(c.de);
+        Color color = furia ? COLOR_POTENCIADOR[Potenciador.FURIA.ordinal()] : helado ? COLOR_POTENCIADOR[Potenciador.HIELO.ordinal()]
+            : COLORES[partida.dueno[c.de]];
         boolean parado = partida.parado(c);
         float grueso = u * GROSOR * (parado ? .7f : 1 + .06f * MathUtils.sin(reloj * 6 + c.de));
         punto(c, 0, a);
@@ -273,11 +302,11 @@ public final class VistaPartida {
         linea(a.x, a.y - 5, b.x, b.y - 5, grueso * 1.25f);
         p.color(tinte.set(color).lerp(Color.BLACK, .3f), parado ? .6f : 1);
         linea(a.x, a.y, b.x, b.y, grueso);
-        if (!parado) {
+        if (!parado && !helado) {
             // Bolitas de energía que corren hacia el destino.
             p.color(tinte.set(color).lerp(Color.WHITE, .55f), 1);
             Vector2 v = c.choca || !c.conectado ? b : null;
-            for (float s = reloj * 1.9f % .62f; s < c.avance; s += .62f) {
+            for (float s = reloj * (furia ? 4 : 1.9f) % .62f; s < c.avance; s += .62f) {
                 Vector2 q = punto(c, s, a);
                 p.centrado(p.r.bola, q.x, q.y, grueso * .82f);
             }
@@ -316,17 +345,92 @@ public final class VistaPartida {
             p.centrado(p.r.aro, x, y, r * (2.5f + .12f * MathUtils.sin(reloj * 9)));
         }
         p.normal();
-        p.texto(String.valueOf(Math.max(1, Math.round(partida.energia[i]))), x, y, r * .72f, Color.WHITE, 1, r * 1.15f);
-        if (d == Partida.PERSONA) {
-            // Un punto por cada camino que puede tener: lleno si está libre, hueco si ya se usa.
-            int hay = Math.max(Partida.maxCaminos(partida.energia[i]), partida.salen(i)), usa = partida.salen(i);
-            for (int k = 0; k < hay; k++) {
-                float cx = x + (k - (hay - 1) / 2f) * r * .32f, cy = y - r * .42f;
-                p.color(k < hay - usa ? ORO : Color.WHITE, k < hay - usa ? 1 : .3f);
-                p.centrado(p.r.bola, cx, cy, r * .26f);
-            }
+        p.texto(String.valueOf(Math.max(1, Math.round(partida.energia[i]))), x, y, r * .76f, Color.WHITE, 1, r * 1.15f);
+        if (partida.congelada(i)) {
+            p.color(COLOR_POTENCIADOR[Potenciador.HIELO.ordinal()], .75f);
+            p.centrado(p.r.burbuja, x, y, r * 2.5f);
             p.normal();
         }
+        if (partida.escudo[i] > 0) {
+            // Parpadea cuando se acaba.
+            p.color(COLOR_POTENCIADOR[0], partida.escudo[i] < 2.5f ? .5f + .5f * MathUtils.sin(reloj * 14) : 1);
+            p.centrado(p.r.burbuja, x, y, r * 3);
+            p.centrado(p.r.aro, x, y, r * 3);
+            p.normal();
+        }
+    }
+
+    /** Lo que se dibuja encima de todas las células: huecos, avisos de ataque y cápsulas. */
+    private void avisos(int i) {
+        float x = px(mapa.x[i]), y = py(mapa.y[i]), r = radio(i) * u;
+        Potenciador q = partida.capsulas[i];
+        if (q != null) {
+            ficha(p.r.potenciadores[q.ordinal()], COLOR_POTENCIADOR[q.ordinal()], x + r * .85f, y + r * .85f, u * (.52f + .03f * MathUtils.sin(reloj * 4)));
+        }
+        if (partida.dueno[i] != Partida.PERSONA) {
+            return;
+        }
+        huecos(i, x, y - r * 1.02f - u * .1f);
+        if (sinRespuesta(i)) {
+            ficha(p.r.contra, MAL, x + r * .95f, y + r * .95f, u * (.62f + .08f * MathUtils.sin(reloj * 11)));
+        }
+        if (eligiendo != null) {
+            p.color(COLOR_POTENCIADOR[eligiendo.ordinal()], .7f + .3f * MathUtils.sin(reloj * 8));
+            p.centrado(p.r.aro, x, y, r * 2.8f);
+            p.normal();
+        }
+        if (i == desde) {
+            int libres = partida.huecos(i) - partida.usados(i);
+            String s = libres > 1 ? libres + " caminos libres" : libres == 1 ? "1 camino libre"
+                : partida.huecos(i) >= partida.maxHuecos(i) ? "Corta uno para abrir otro"
+                : "Otro camino con " + Math.round(partida.huecos(i) == 1 ? Partida.PARA_DOS : Partida.PARA_TRES);
+            float an = p.ancho(s, 32) + 40, sx = MathUtils.clamp(x, px(0) + an / 2 + 6, px(Mapa.ANCHO) - an / 2 - 6);
+            p.panel(sx - an / 2, y + r * 1.45f, an, 50, TINTA, .9f);
+            p.texto(s, sx, y + r * 1.45f + 25, 32, libres > 0 ? ORO : Color.WHITE);
+        }
+    }
+
+    /** Si a una célula propia la atacan por un camino que aún no ha devuelto. */
+    public boolean sinRespuesta(int i) {
+        for (int k = 0; k < partida.caminos.size(); k++) {
+            Camino c = partida.caminos.get(k);
+            if (c.a == i && partida.dueno[i] == Partida.PERSONA && partida.sinRespuesta(c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Disco de color con un icono dentro. */
+    private void ficha(com.badlogic.gdx.graphics.g2d.TextureRegion icono, Color c, float x, float y, float tam) {
+        p.color(TINTA, .95f);
+        p.centrado(p.r.bola, x, y, tam * 1.16f);
+        p.color(c, 1);
+        p.centrado(p.r.bola, x, y, tam);
+        p.color(TINTA, 1);
+        p.centrado(icono, x, y, tam * .74f);
+        p.normal();
+    }
+
+    /** Un hueco por camino: dorado si está libre, relleno de su color si se usa y en gris si aún no lo ha ganado. */
+    private void huecos(int i, float x, float y) {
+        int max = partida.maxHuecos(i), hay = partida.huecos(i), usa = partida.usados(i);
+        float paso = u * .37f, alto = u * .44f, an = paso * max + u * .12f;
+        p.panel(x - an / 2, y - alto / 2, an, alto, TINTA, .95f);
+        for (int k = 0; k < max; k++) {
+            float cx = x + (k - (max - 1) / 2f) * paso;
+            if (k < hay) {
+                boolean libre = k >= usa;
+                p.color(libre ? ORO : HUECO_USADO, 1);
+                p.centrado(p.r.bola, cx, y, u * (libre ? .33f + .025f * MathUtils.sin(reloj * 5) : .24f));
+            } else {
+                p.color(SUAVE, .5f);
+                p.centrado(p.r.bola, cx, y, u * .24f);
+                p.color(TINTA, 1);
+                p.centrado(p.r.bola, cx, y, u * .17f);
+            }
+        }
+        p.normal();
     }
 
     /** El camino que se está trazando con el dedo. Se pone rojo a partir de donde no llega la energía. */

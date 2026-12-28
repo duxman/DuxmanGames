@@ -144,23 +144,58 @@ icono_estrella
   orig: 96, 96
   offset: 0, 0
   index: -1
-tubo
+icono_escudo
   rotate: false
   xy: 102, 570
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_energia
+  rotate: false
+  xy: 202, 570
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_hielo
+  rotate: false
+  xy: 302, 570
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_furia
+  rotate: false
+  xy: 402, 570
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+icono_contra
+  rotate: false
+  xy: 502, 570
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+tubo
+  rotate: false
+  xy: 602, 570
   size: 16, 64
   orig: 16, 64
   offset: 0, 0
   index: -1
 bola
   rotate: false
-  xy: 122, 570
+  xy: 622, 570
   size: 64, 64
   orig: 64, 64
   offset: 0, 0
   index: -1
 blanco
   rotate: false
-  xy: 190, 570
+  xy: 690, 570
   size: 40, 40
   orig: 40, 40
   offset: 0, 0

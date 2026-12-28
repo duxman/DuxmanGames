@@ -29,7 +29,7 @@ public final class PruebaCelulas extends JuegoCelulas {
     private final boolean mal;
     private final Set<String> hechas = new HashSet<String>();
     private Pantalla anterior;
-    private int esperar, capturas, terminadas, jugadas, sinEfecto;
+    private int esperar, capturas, terminadas, jugadas, contraataques, sinEfecto;
     private Estratega jugador;
 
     private PruebaCelulas(String[] a) {
@@ -85,7 +85,7 @@ public final class PruebaCelulas extends JuegoCelulas {
             case PERDIDA:
                 foto(pantalla().name().toLowerCase(Locale.ROOT));
                 System.out.println("fase " + fase().numero + " " + pantalla() + " en " + Math.round(partida().segundos()) + " s (marca "
-                    + Math.round(fase().marca) + "), jugadas " + jugadas + ", sin efecto " + sinEfecto);
+                    + Math.round(fase().marca) + "), jugadas " + jugadas + ", contraataques " + contraataques + ", sin efecto " + sinEfecto);
                 jugador = null;
                 jugadas = 0;
                 if (++terminadas >= partidas) {
@@ -127,6 +127,38 @@ public final class PruebaCelulas extends JuegoCelulas {
         }
         if (mal) {
             return;
+        }
+        if (centro(Accion.CONTRAATAQUE) != null) {
+            unaFoto("ataque");
+            pulsar(Accion.CONTRAATAQUE);
+            super.render();
+            super.render();
+            contraataques++;
+            if (centro(Accion.CONTRAATAQUE) != null) {
+                sinEfecto++;
+            }
+            esperar = 8;
+            return;
+        }
+        for (Accion a : new Accion[] {Accion.ESCUDO, Accion.ENERGIA, Accion.HIELO, Accion.FURIA}) {
+            if (s > 14 + 4 * a.ordinal() - 4 * Accion.ESCUDO.ordinal() && hechas.add(f + a)) {
+                pulsar(a);
+                super.render();
+                if (placa().eligiendo != null) {
+                    for (int i = 0; i < fase().mapa.n; i++) {
+                        if (partida().dueno[i] == Partida.PERSONA) {
+                            unaFoto("eligiendo");
+                            Vector2 v = enPantalla(placa().px(fase().mapa.x[i]), placa().py(fase().mapa.y[i]));
+                            gesto(v, v, false);
+                            break;
+                        }
+                    }
+                }
+                super.render();
+                unaFoto("usa_" + a.name().toLowerCase(Locale.ROOT));
+                esperar = 8;
+                return;
+            }
         }
         esperar = 12;
         Estratega.Jugada j = jugador.mejor(partida());

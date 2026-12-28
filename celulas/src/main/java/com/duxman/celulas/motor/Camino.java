@@ -11,6 +11,14 @@ public final class Camino {
     /** Ha chocado con el camino enemigo que viene de frente: los dos se empujan. */
     public boolean choca;
 
+    /**
+     * Es un contraataque: salió contra un camino que atacaba a su célula. No cuesta energía mientras el otro siga ahí
+     * ni ocupa hueco.
+     */
+    public boolean defensa;
+    /** Lo que le queda por recorrer de golpe, empujando al contrario hasta la mitad. */
+    float rebote;
+
     Camino(int de, int a, float largo) {
         this.de = de;
         this.a = a;
@@ -22,6 +30,8 @@ public final class Camino {
         c.avance = avance;
         c.conectado = conectado;
         c.choca = choca;
+        c.defensa = defensa;
+        c.rebote = rebote;
         return c;
     }
 

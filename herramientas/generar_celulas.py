@@ -176,6 +176,31 @@ def icono_reloj():
     return im.resize((96, 96), Image.LANCZOS)
 
 
+def icono_potenciador(nombre):
+    im = Image.new("RGBA", (96 * S, 96 * S), BLANCO + (0,))
+    d = ImageDraw.Draw(im)
+    b = BLANCO + (255,)
+    q = lambda pts: [(x * S, y * S) for x, y in pts]
+    if nombre == "escudo":
+        d.polygon(q([(48, 10), (80, 22), (80, 46), (74, 62), (62, 76), (48, 86), (34, 76), (22, 62), (16, 46), (16, 22)]), fill=b)
+        d.polygon(q([(48, 22), (48, 73), (38, 65), (30, 54), (26, 43), (26, 30)]), fill=BLANCO + (110,))
+    elif nombre == "energia":
+        d.polygon(q([(56, 8), (22, 54), (44, 54), (36, 88), (74, 38), (51, 38)]), fill=b)
+    elif nombre == "hielo":
+        for i in range(6):
+            g = i * math.pi / 3 + math.pi / 6
+            p = lambda r, a=0.0: (48 + math.cos(g + a) * r, 48 + math.sin(g + a) * r)
+            d.line(q([(48, 48), p(40)]), fill=b, width=7 * S)
+            d.line(q([p(37, .33), p(22), p(37, -.33)]), fill=b, width=6 * S, joint="curve")
+    elif nombre == "furia":
+        d.polygon(q([(50, 6), (60, 24), (74, 40), (79, 58), (73, 75), (60, 86), (48, 89), (36, 86), (23, 76), (17, 59), (22, 42), (31, 32), (35, 45), (43, 37)]), fill=b)
+        d.polygon(q([(49, 50), (59, 63), (60, 74), (53, 83), (45, 83), (37, 75), (39, 63)]), fill=BLANCO + (0,))
+    elif nombre == "contra":  # flecha que da la vuelta
+        d.arc([v * S for v in (18, 24, 78, 84)], 150, 20, fill=b, width=12 * S)
+        d.polygon(q([(4, 52), (42, 52), (22, 80)]), fill=b)
+    return im.resize((96, 96), Image.LANCZOS)
+
+
 def sonidos():
     azar = np.random.default_rng(8)
     g = base.guardar_wav
@@ -193,6 +218,9 @@ def sonidos():
     g("perdida", melodia([440, 330], .1, .4, 8), .45)
     t = tiempo(.2)
     g("error", np.sin(2 * np.pi * (210 - 300 * t) * t) * np.exp(-14 * t), .4)
+    g("potenciador", melodia([784, 1047, 1319, 1568], .05, .35, 9), .45)
+    g("hueco", melodia([988, 1319], .07, .25, 12), .35)
+    g("alarma", melodia([740, 740], .12, .16, 18), .4)
     g("fiebre", melodia([392, 523, 392, 523], .13, .3, 8), .45)
     g("ganar", melodia([523, 659, 784, 1047, 1319], .12, .8), .6)
     g("perder", melodia([523, 466, 392, 330], .17, .7), .45)
@@ -209,6 +237,8 @@ def main():
         p[f"borde_{i}"], p[f"cuerpo_{i}"] = borde(i), cuerpo(i)
     for i in ("pausa", "pista", "estrella"):
         p["icono_" + i] = base.icono(i)
+    for i in ("escudo", "energia", "hielo", "furia", "contra"):
+        p["icono_" + i] = icono_potenciador(i)
     base.empaquetar(p, os.path.join(ASSETS, "juego"))
     sonidos()
 
